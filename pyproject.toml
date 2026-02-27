@@ -1,0 +1,102 @@
+[project]
+name = "vit-lora-cifar10"
+version = "0.1.0"
+description = "ViT LoRA fine-tuning on CIFAR-10 with attention visualization"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.10.0",
+    "torchvision>=0.25.0",
+    "transformers>=5.2.0",
+    "peft>=0.18.1",
+    "datasets>=4.5.0",
+    "numpy",
+    "matplotlib>=3.10.8",
+    "scipy>=1.17.1",
+    "ruff>=0.15.2",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.11.0",
+]
+
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true          # only used when a source points here
+
+[tool.uv.sources]
+torch       = [{ index = "pytorch-cu126" }]
+torchvision = [{ index = "pytorch-cu126" }]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+exclude = [
+    ".md",
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    "env",
+    "pybind11-*",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "venv"
+]
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "F",      # Pyflakes
+    "W",      # pycodestyle warnings
+    "C4",     # flake8-comprehensions (includes C401 = consider-using-set-comprehension / R1718)
+    "PLE",    # pylint errors
+    "PLW",    # pylint warnings
+    "RET505", # no-else-return (R1705)
+    "SIM115", # consider-using-with (R1732)
+    "PLR1704",# redefined-argument-from-local (R1704)
+    "RET",    # inconsistent-return-statements (R1710)
+    "PLR0915",# too-many-statements (R0915)
+]
+
+ignore = [
+    "E501",   # line-too-long (handled by formatter, matches pylint disable)
+    "F401",   # unused-import (matches RP0401 disabled in pylint)
+    "W292",   # no-newline-at-end-of-file
+]
+
+fixable = ["ALL"]
+unfixable = []
+
+
+[tool.ruff.lint.pep8-naming]
+classmethod-decorators = ["classmethod"]
+staticmethod-decorators = ["staticmethod"]
+
+# Allow unused variables when underscore-prefixed
+[tool.ruff.lint.flake8-unused-arguments]
+ignore-variadic-names = true
+
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+skip-magic-trailing-comma = false
+docstring-code-format = true
